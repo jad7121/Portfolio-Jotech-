@@ -1,0 +1,115 @@
+/* Base Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ... existing styles ... */
+
+/* The old .logo class for text is no longer needed */
+
+/* 👇 Add this new class for the image */
+.logoImage {
+  height: 60px; /* Adjust this value to make it bigger or smaller */
+  width: 110px;  /* Keeps the aspect ratio correct */
+  display: block; /* Fixes some spacing issues */
+  position: relative;
+  top: 2px;
+}
+
+/* ... rest of your styles for .links, .themeBtn, etc. ... */
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.links a {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.links a:hover {
+  color: var(--primary);
+}
+
+.themeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+}
+
+/* --- MOBILE SPECIFIC STYLES --- */
+
+/* 1. By default, hide the mobile controls and menu */
+.mobileControls, .mobileMenu {
+  display: none;
+}
+
+/* 2. When screen is smaller than 768px (Tablets/Phones) */
+@media (max-width: 768px) {
+  
+  /* Hide the desktop links */
+  .desktopLinks {
+    display: none;
+  }
+
+  /* Show the mobile buttons (Theme toggle + Hamburger) */
+  .mobileControls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hamburgerBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+
+  /* Style the slide-down menu */
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* Push it right below the navbar */
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .mobileMenu a {
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mobileMenu a:hover {
+    background-color: var(--bg-body);
+    color: var(--primary);
+  }
+}
+
+/* Animation for the menu */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

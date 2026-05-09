@@ -1,0 +1,68 @@
+/* 1. Import Google Font 'Inter' for that clean tech look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 2. Define your Design System */
+:root {
+  /* Neutral Colors - softer than pure black/white */
+  --bg-body: #f9fafbea;       /* Very light gray, easier on eyes */
+  --bg-card: #ffffffcc;
+  --text-main: #111827;     /* Dark gray/blue, not pure black */
+  --text-muted: #6b7280;    /* Muted gray for secondary text */
+  --border-color: #e5e7eb;
+  
+  /* Brand Color - Indigo looks more modern than standard blue */
+  --primary: #4f46e5;       
+  --primary-hover: #4338ca;
+  
+  /* Layout Variables */
+  --max-width: 1200px;
+  --nav-height: 70px;
+}
+
+/* 3. Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  
+  /* This makes fonts look crisp on modern screens */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 4. Common Utility Classes */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* A container utility to keep content centered on large screens */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+/* ... existing code ... */
+
+/* 👇 Add this block at the end */
+[data-theme="dark"] {
+  --bg-body: #0f172a;       /* Deep Slate Blue (Main background) */
+  --bg-card: #1e293b;       /* Lighter Slate (Card background) */
+  --text-main: #f1f5f9;     /* Almost White (Main text) */
+  --text-muted: #94a3b8;    /* Muted Gray (Secondary text) */
+  --border-color: #334155;  /* Darker borders */
+  --primary: #6366f1;       /* Brighter Indigo for dark mode */
+}
